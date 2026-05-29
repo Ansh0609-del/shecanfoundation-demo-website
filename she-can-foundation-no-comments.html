@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>She Can Foundation – Empowering Women, Transforming Lives</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    
+    :root {
+      --rose:        #e8406a;
+      --rose-light:  #f5728f;
+      --rose-soft:   #fde8ee;
+      --plum:        #6b2d5e;
+      --plum-mid:    #8e3d78;
+      --plum-light:  #c97bb8;
+      --sky:         #5b9bd5;
+      --sky-soft:    #dbeeff;
+      --cream:       #fff8f5;
+      --white:       #ffffff;
+      --ink:         #1a0d16;
+      --ink-mid:     #4a2f43;
+      --ink-soft:    #7a5c71;
+      --border:      rgba(107,45,94,.12);
+      --shadow-sm:   0 2px 12px rgba(107,45,94,.10);
+      --shadow-md:   0 8px 32px rgba(107,45,94,.15);
+      --shadow-lg:   0 20px 60px rgba(107,45,94,.20);
+      --radius-sm:   10px;
+      --radius-md:   18px;
+      --radius-lg:   32px;
+      --radius-pill: 100px;
+      --transition:  .35s cubic-bezier(.4,0,.2,1);
+      --font-display:'Cormorant Garamond', Georgia, serif;
+      --font-body:   'DM Sans', system-ui, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --cream:    #18101a;
+      --white:    #241428;
+      --ink:      #f5e6f0;
+      --ink-mid:  #d4aec8;
+      --ink-soft: #a07090;
+      --border:   rgba(201,123,184,.15);
+      --shadow-sm:0 2px 12px rgba(0,0,0,.35);
+      --shadow-md:0 8px 32px rgba(0,0,0,.45);
+      --shadow-lg:0 20px 60px rgba(0,0,0,.55);
+      --rose-soft:#3d1022;
+      --sky-soft: #0d2035;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--plum);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      color: #fff;
+      letter-spacing: .04em;
+      margin-bottom: 2rem;
+      animation: loaderPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes loaderPulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .7; transform: scale(.97); }
+    }
+
+    .loader-bar {
+      width: 220px; height: 3px;
+      background: rgba(255,255,255,.25);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e8406a, #c97bb8);
+      border-radius: 10px;
+      animation: loaderFill 1.8s ease forwards;
+    }
+    @keyframes loaderFill {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity:0; transform:translateX(-40px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal-right { opacity:0; transform:translateX( 40px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity:1; transform:none; }
+
+    
+    .section       { padding: 100px 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: var(--rose-soft);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .section-header { margin-bottom: 60px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: var(--radius-pill);
+      font-size: .95rem;
+      font-weight: 600;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(232,64,106,.35);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 32px rgba(232,64,106,.48); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.65);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+    .btn-ghost {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+    .btn-ghost:hover { background: var(--rose); color: #fff; }
+
+    
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(255,248,245,.92);
+      backdrop-filter: blur(16px);
+      padding: 12px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] #navbar.scrolled {
+      background: rgba(24,16,26,.92);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      transition: color var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    #navbar.scrolled .nav-logo { color: var(--ink); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.88);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--rose);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+    #navbar.scrolled .nav-links a { color: var(--ink-mid); }
+    #navbar.scrolled .nav-links a:hover { color: var(--rose); }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+
+    .dark-toggle {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.4);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.88);
+      font-size: .95rem;
+      transition: all var(--transition);
+    }
+    .dark-toggle:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,.1); }
+    #navbar.scrolled .dark-toggle { border-color: var(--border); color: var(--ink-mid); }
+    #navbar.scrolled .dark-toggle:hover { border-color: var(--rose); color: var(--rose); }
+
+    .nav-join {
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(232,64,106,.3);
+    }
+    .nav-join:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,64,106,.45); }
+
+    
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    #navbar.scrolled .hamburger span { background: var(--ink); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    
+    .mobile-nav {
+      position: fixed;
+      top: 0; right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--white);
+      z-index: 999;
+      padding: 100px 32px 40px;
+      box-shadow: -10px 0 50px rgba(0,0,0,.2);
+      transition: right var(--transition);
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .mobile-nav.open { right: 0; }
+    .mobile-nav a {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--rose); }
+    .mobile-nav .nav-join-mob {
+      margin-top: 24px;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 998;
+      opacity: 0; visibility: hidden;
+      transition: all var(--transition);
+    }
+    .overlay.show { opacity: 1; visibility: visible; }
+
+    
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(155deg, rgba(107,45,94,.88) 0%, rgba(91,155,213,.55) 50%, rgba(232,64,106,.70) 100%),
+        url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1600&q=80') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    .hero-particles {
+      position: absolute; inset: 0; z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-particles span {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .18;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: .18; }
+      90%  { opacity: .18; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 140px 24px 100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-left { color: #fff; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.3);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      margin-bottom: 28px;
+      animation: fadeInDown .8s ease forwards;
+    }
+    .hero-badge i { color: var(--rose-light); }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.5vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 22px;
+      animation: fadeInUp .8s .15s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(90deg, #fde8ee, #c97bb8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.85);
+      max-width: 500px;
+      margin-bottom: 38px;
+      animation: fadeInUp .8s .28s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp .8s .4s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      animation: fadeInUp .8s .52s ease both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat span {
+      font-size: .8rem;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInRight .9s .3s ease both;
+    }
+
+    .hero-card-group {
+      position: relative;
+      width: 340px;
+      height: 400px;
+    }
+    .hero-card {
+      position: absolute;
+      background: rgba(255,255,255,.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      color: #fff;
+    }
+    .hero-card-1 {
+      top: 0; left: 0; right: 0;
+      height: 240px;
+      background: url('https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=600&q=80') center/cover;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .hero-card-1::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(107,45,94,.7), transparent);
+      border-radius: inherit;
+    }
+    .hero-card-2 {
+      bottom: 40px; left: -30px;
+      width: 190px;
+      padding: 16px 20px;
+    }
+    .hero-card-2 .hc-val {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .hero-card-2 .hc-lbl { font-size: .75rem; opacity: .8; }
+    .hero-card-3 {
+      bottom: 0; right: -20px;
+      width: 180px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .hc-row { display: flex; align-items: center; gap: 8px; font-size: .82rem; }
+    .hc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose-light); }
+
+    
+    .scroll-cue {
+      position: absolute;
+      bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.7);
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: fadeIn 1s 1.2s ease both;
+    }
+    .scroll-cue-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.6), transparent);
+      animation: scrollLine 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(.5); opacity: .4; }
+    }
+
+    
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      display: block;
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -28px; right: -28px;
+      width: 200px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 6px solid var(--white);
+      box-shadow: var(--shadow-md);
+    }
+    .about-badge-float {
+      position: absolute;
+      top: 28px; left: -28px;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .about-badge-float strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .about-badge-float span { font-size: .75rem; opacity: .9; }
+
+    .mv-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .mv-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .mv-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+    .mv-card .mc-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .mc-icon-rose  { background: var(--rose-soft);  color: var(--rose); }
+    .mc-icon-plum  { background: rgba(107,45,94,.12); color: var(--plum); }
+    .mc-icon-sky   { background: var(--sky-soft);    color: var(--sky); }
+    .mv-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .mv-card p { font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
+
+    
+    #impact { background: var(--cream); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .impact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+    .impact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--plum-mid));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .impact-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+    .impact-card:hover::before { transform: scaleX(1); }
+
+    .impact-icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      margin: 0 auto 20px;
+      transition: transform var(--transition);
+    }
+    .impact-card:hover .impact-icon-wrap { transform: scale(1.12) rotate(5deg); }
+    .iw-1 { background: linear-gradient(135deg, #fde8ee, #f5728f22); color: var(--rose); }
+    .iw-2 { background: linear-gradient(135deg, rgba(107,45,94,.1), rgba(201,123,184,.15)); color: var(--plum); }
+    .iw-3 { background: linear-gradient(135deg, var(--sky-soft), rgba(91,155,213,.2)); color: var(--sky); }
+    .iw-4 { background: linear-gradient(135deg, #fff3e8, #ffb36322); color: #e87a20; }
+
+    .impact-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .impact-card p { font-size: .9rem; color: var(--ink-soft); line-height: 1.65; }
+
+    
+    #volunteer { background: var(--white); }
+
+    .volunteer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .volunteer-timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .volunteer-timeline::before {
+      content: '';
+      position: absolute;
+      left: 14px; top: 10px; bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--rose), var(--plum-mid), var(--sky));
+      border-radius: 2px;
+    }
+
+    .vt-item {
+      position: relative;
+      margin-bottom: 36px;
+      padding: 24px 28px;
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .vt-item:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--rose-light);
+    }
+    .vt-item::before {
+      content: '';
+      position: absolute;
+      left: -31px; top: 28px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--rose);
+      background: var(--white);
+    }
+    .vt-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .vt-item h4 i { color: var(--rose); font-size: .95rem; }
+    .vt-item p { font-size: .92rem; color: var(--ink-soft); }
+
+    .volunteer-image {
+      position: relative;
+    }
+    .vol-img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .vol-img-card {
+      position: absolute;
+      bottom: -24px; left: -24px;
+      background: linear-gradient(135deg, var(--plum), var(--rose));
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+    .vol-img-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .vol-img-card span { font-size: .8rem; opacity: .9; }
+
+    
+    #stats {
+      background: linear-gradient(135deg, var(--plum) 0%, var(--rose) 50%, var(--plum-mid) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #stats::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px;
+      text-align: center;
+      position: relative;
+    }
+    .stat-item {
+      color: #fff;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: .88rem;
+      opacity: .82;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .stat-divider {
+      display: none;
+    }
+
+    
+    #join { background: var(--cream); }
+
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .join-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .join-info p { color: var(--ink-soft); margin-bottom: 36px; line-height: 1.75; }
+
+    .join-perks { display: flex; flex-direction: column; gap: 16px; }
+    .join-perk {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .jp-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .jp-text h5 { font-weight: 600; font-size: .95rem; margin-bottom: 2px; }
+    .jp-text p  { font-size: .87rem; color: var(--ink-soft); }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field-group label { font-size: .85rem; font-weight: 600; color: var(--ink-mid); }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-size: .95rem;
+      color: var(--ink);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      width: 100%;
+    }
+    .field-group input::placeholder,
+    .field-group textarea::placeholder { color: var(--ink-soft); opacity: .7; }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232,64,106,.12);
+    }
+    .field-group textarea { resize: vertical; min-height: 110px; }
+    .field-group .error-msg {
+      font-size: .78rem;
+      color: #e53e3e;
+      display: none;
+    }
+    .field-group.has-error input,
+    .field-group.has-error select,
+    .field-group.has-error textarea { border-color: #e53e3e; }
+    .field-group.has-error .error-msg { display: block; }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 6px 24px rgba(232,64,106,.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+      margin-top: 6px;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,64,106,.48); }
+
+    
+    .popup-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 5000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: all var(--transition);
+    }
+    .popup-overlay.show { opacity: 1; visibility: visible; }
+    .popup-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 52px 44px;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      transform: scale(.88);
+      transition: transform var(--transition);
+      box-shadow: var(--shadow-lg);
+    }
+    .popup-overlay.show .popup-box { transform: scale(1); }
+    .popup-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .popup-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .popup-box p { color: var(--ink-soft); margin-bottom: 28px; line-height: 1.7; }
+    .popup-close {
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      transition: transform var(--transition);
+    }
+    .popup-close:hover { transform: translateY(-2px); }
+
+    
+    #testimonials { background: var(--white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .testi-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .testi-quote {
+      font-size: 3.5rem;
+      font-family: Georgia, serif;
+      line-height: 1;
+      color: var(--rose);
+      opacity: .4;
+      position: absolute;
+      top: 20px; right: 24px;
+    }
+    .testi-stars { color: #f6c90e; margin-bottom: 16px; font-size: .9rem; }
+    .testi-text { font-size: .95rem; color: var(--ink-mid); line-height: 1.75; font-style: italic; margin-bottom: 24px; }
+    .testi-person { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--rose-soft);
+    }
+    .testi-name { font-weight: 600; font-size: .95rem; }
+    .testi-role { font-size: .8rem; color: var(--ink-soft); }
+
+    
+    #gallery { background: var(--cream); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      aspect-ratio: 4/3;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; aspect-ratio: auto; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(107,45,94,.75), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex; align-items: flex-end;
+      padding: 24px;
+      color: #fff;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { font-size: .9rem; font-weight: 500; }
+
+    
+    #contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .contact-info > p { color: var(--ink-soft); margin-bottom: 36px; line-height: 1.75; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 22px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px;
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .contact-item:hover { border-color: var(--rose-light); transform: translateX(4px); }
+    .ci-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .ci-text h5 { font-weight: 600; margin-bottom: 2px; font-size: .95rem; }
+    .ci-text p  { font-size: .88rem; color: var(--ink-soft); }
+
+    .social-section { margin-top: 36px; }
+    .social-section h5 { font-weight: 600; margin-bottom: 14px; font-size: .9rem; color: var(--ink-mid); }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+      border: 1.5px solid var(--border);
+      color: var(--ink-soft);
+    }
+    .social-link:hover {
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-3px);
+    }
+
+    .contact-map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 340px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+      color: var(--ink-soft);
+    }
+    .contact-map i { font-size: 2.5rem; color: var(--rose); }
+    .contact-map p { font-size: .95rem; }
+
+    
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.75);
+      padding: 80px 0 0;
+    }
+    [data-theme="dark"] footer { background: #0d080f; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .footer-logo .logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      color: #fff;
+    }
+    .footer-brand p { font-size: .9rem; line-height: 1.75; margin-bottom: 24px; max-width: 300px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      transition: all var(--transition);
+    }
+    .footer-social a:hover { background: var(--rose); border-color: var(--rose); color: #fff; transform: translateY(-2px); }
+
+    .footer-col h5 {
+      font-weight: 600;
+      font-size: .9rem;
+      color: #fff;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: .9rem;
+      color: rgba(255,255,255,.65);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--rose-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .85rem;
+    }
+    .footer-bottom .made-with { color: rgba(255,255,255,.55); }
+    .footer-bottom .made-with span { color: var(--rose-light); }
+
+    
+    #back-to-top {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--plum-mid));
+      color: #fff;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-md);
+      z-index: 900;
+      opacity: 0; visibility: hidden;
+      transform: translateY(12px);
+      transition: all var(--transition);
+    }
+    #back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #back-to-top:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    
+    @keyframes fadeIn     { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp   { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInRight{ from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+
+    
+    @media (max-width: 1024px) {
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid  { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .hero-content { grid-template-columns: 1fr; gap: 0; }
+      .hero-right { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav-links, .nav-join, .dark-toggle { display: none !important; }
+      .hamburger { display: flex; }
+      .dark-toggle-mob {
+        display: flex;
+        width: 38px; height: 38px;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,.4);
+        align-items: center; justify-content: center;
+        color: rgba(255,255,255,.88);
+        font-size: .95rem;
+        transition: all var(--transition);
+      }
+      #navbar.scrolled .dark-toggle-mob { border-color: var(--border); color: var(--ink-mid); }
+      .about-grid, .volunteer-grid, .join-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .mv-cards { grid-template-columns: 1fr; }
+      .form-row  { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .about-img-accent, .about-badge-float, .vol-img-card { display: none; }
+      .hero-stats { gap: 20px; flex-wrap: wrap; }
+      .hero-ctas { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .impact-grid  { grid-template-columns: 1fr; }
+      .stats-grid   { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1) { grid-column: 1; }
+      .form-card { padding: 28px 20px; }
+    }
+
+    
+    .dark-toggle-mob { display: none; }
+
+    @media (max-width: 768px) {
+      .dark-toggle-mob { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div id="loader" role="status" aria-label="Loading She Can Foundation">
+    <div class="loader-logo">She Can Foundation</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  
+  <button id="back-to-top" aria-label="Back to top" onclick="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  
+  <div class="popup-overlay" id="successPopup" role="dialog" aria-modal="true">
+    <div class="popup-box">
+      <div class="popup-icon"><i class="fas fa-check"></i></div>
+      <h3>Thank You! 🎉</h3>
+      <p>Thank you for joining <strong>She Can Foundation</strong>. We will connect with you soon and help you make a meaningful difference.</p>
+      <button class="popup-close" onclick="closePopup()">Continue</button>
+    </div>
+  </div>
+
+  
+  <div class="overlay" id="overlay" onclick="closeMobileNav()"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#home"         onclick="closeMobileNav()">Home</a>
+    <a href="#about"        onclick="closeMobileNav()">About</a>
+    <a href="#impact"       onclick="closeMobileNav()">Our Impact</a>
+    <a href="#volunteer"    onclick="closeMobileNav()">Volunteer</a>
+    <a href="#testimonials" onclick="closeMobileNav()">Stories</a>
+    <a href="#gallery"      onclick="closeMobileNav()">Gallery</a>
+    <a href="#contact"      onclick="closeMobileNav()">Contact</a>
+    <a href="#join" class="nav-join-mob" onclick="closeMobileNav()">Join Us</a>
+  </nav>
+
+  
+  <header id="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon" aria-hidden="true"><i class="fas fa-heart"></i></span>
+        She Can Foundation
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#impact">Impact</a>
+        <a href="#volunteer">Volunteer</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" onclick="toggleDark()">
+          <i class="fas fa-moon" id="darkIcon"></i>
+        </button>
+        <a href="#join" class="nav-join">Join Us</a>
+
+        
+        <button class="dark-toggle-mob" aria-label="Toggle dark mode" onclick="toggleDark()">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <section id="home" aria-label="Hero section">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-particles" aria-hidden="true" id="heroParticles"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i>
+          Empowering Women Since 2015
+        </div>
+        <h1 class="hero-title">
+          Empowering Women,<br />
+          <em>Transforming Lives</em>
+        </h1>
+        <p class="hero-sub">
+          Creating boundless opportunities, nurturing unshakeable confidence, and driving lasting positive change — one woman, one community at a time.
+        </p>
+        <div class="hero-ctas">
+          <a href="#join" class="btn btn-primary">
+            <i class="fas fa-heart"></i> Join Us
+          </a>
+          <a href="#about" class="btn btn-outline">
+            <i class="fas fa-arrow-right"></i> Learn More
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>5K+</strong><span>Volunteers</span>
+          </div>
+          <div class="hero-stat">
+            <strong>28K+</strong><span>Beneficiaries</span>
+          </div>
+          <div class="hero-stat">
+            <strong>350+</strong><span>Events</span>
+          </div>
+          <div class="hero-stat">
+            <strong>120+</strong><span>Communities</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-card-group">
+          <div class="hero-card hero-card-1"></div>
+          <div class="hero-card hero-card-2">
+            <div class="hc-val">28K+</div>
+            <div class="hc-lbl">Women Empowered</div>
+          </div>
+          <div class="hero-card hero-card-3">
+            <div class="hc-row"><span class="hc-dot"></span> Education</div>
+            <div class="hc-row"><span class="hc-dot" style="background:#c97bb8"></span> Leadership</div>
+            <div class="hc-row"><span class="hc-dot" style="background:#5b9bd5"></span> Community</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="scroll-cue-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  
+  <section id="about" class="section" aria-labelledby="about-heading">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal-left">
+          <img
+            src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=700&q=80"
+            alt="Women empowerment workshop"
+            class="about-img-main"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400&q=80"
+            alt="Community support group"
+            class="about-img-accent"
+          />
+          <div class="about-badge-float">
+            <strong>10+</strong>
+            <span>Years of Impact</span>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title" id="about-heading">
+            Who We Are &amp;<br />What We Stand For
+          </h2>
+          <p class="section-sub">
+            She Can Foundation is a grassroots NGO dedicated to uplifting women from underserved communities by equipping them with education, skills, and the confidence to lead fulfilling, independent lives.
+          </p>
+          <div class="mv-cards" style="margin-top: 32px;">
+            <div class="mv-card">
+              <div class="mc-icon mc-icon-rose"><i class="fas fa-compass"></i></div>
+              <h4>Our Mission</h4>
+              <p>To empower women through education, vocational training, and community programs that build lasting self-sufficiency.</p>
+            </div>
+            <div class="mv-card">
+              <div class="mc-icon mc-icon-plum"><i class="fas fa-eye"></i></div>
+              <h4>Our Vision</h4>
+              <p>A world where every woman stands equal — free from barriers, full of purpose, and leading with confidence.</p>
+            </div>
+            <div class="mv-card">
+              <div class="mc-icon mc-icon-sky"><i class="fas fa-shield-heart"></i></div>
+              <h4>Core Values</h4>
+              <p>Compassion, inclusivity, integrity, and relentless commitment to every woman we serve.</p>
+            </div>
+            <div class="mv-card">
+              <div class="mc-icon mc-icon-rose"><i class="fas fa-hands-holding-heart"></i></div>
+              <h4>Our Approach</h4>
+              <p>Community-driven, data-informed, and always led by the voices of the women we empower.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="impact" class="section" aria-labelledby="impact-heading">
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center;">
+        <span class="section-tag">Our Impact</span>
+        <h2 class="section-title" id="impact-heading">Areas We Work In</h2>
+        <p class="section-sub" style="margin:0 auto;">
+          Four pillars that form the foundation of every programme we run and every life we touch.
+        </p>
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-card reveal" style="transition-delay:.05s">
+          <div class="impact-icon-wrap iw-1"><i class="fas fa-venus"></i></div>
+          <h3>Women Empowerment</h3>
+          <p>Building confidence, assertiveness, and financial independence through mentoring and rights-awareness workshops for women at every stage of life.</p>
+        </div>
+        <div class="impact-card reveal" style="transition-delay:.15s">
+          <div class="impact-icon-wrap iw-2"><i class="fas fa-book-open"></i></div>
+          <h3>Education &amp; Learning</h3>
+          <p>Providing access to quality education — from foundational literacy to scholarships and digital learning — so no woman is left behind.</p>
+        </div>
+        <div class="impact-card reveal" style="transition-delay:.25s">
+          <div class="impact-icon-wrap iw-3"><i class="fas fa-tools"></i></div>
+          <h3>Skill Development</h3>
+          <p>Vocational training, entrepreneurship bootcamps, and tech skill workshops that create real pathways to economic freedom.</p>
+        </div>
+        <div class="impact-card reveal" style="transition-delay:.35s">
+          <div class="impact-icon-wrap iw-4"><i class="fas fa-users"></i></div>
+          <h3>Community Support</h3>
+          <p>Safe spaces, mental health resources, and peer networks that ensure every woman has a circle of support to lean on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="volunteer" class="section" aria-labelledby="vol-heading">
+    <div class="section-inner">
+      <div class="volunteer-grid">
+        <div>
+          <span class="section-tag reveal">Why Volunteer</span>
+          <h2 class="section-title reveal" id="vol-heading">
+            Make a Difference<br />That Lasts a Lifetime
+          </h2>
+          <p class="section-sub reveal" style="margin-bottom:40px;">
+            Volunteering with She Can Foundation isn't just giving back — it's growing, connecting, and becoming part of a movement that reshapes futures.
+          </p>
+
+          <div class="volunteer-timeline">
+            <div class="vt-item reveal" style="transition-delay:.05s">
+              <h4><i class="fas fa-hand-holding-heart"></i> Make a Real Difference</h4>
+              <p>Your time and skills directly transform the lives of women striving for a better tomorrow. See the impact in real time.</p>
+            </div>
+            <div class="vt-item reveal" style="transition-delay:.15s">
+              <h4><i class="fas fa-graduation-cap"></i> Gain Valuable Experience</h4>
+              <p>Build on professional skills — teaching, counselling, design, tech — in a meaningful, real-world environment.</p>
+            </div>
+            <div class="vt-item reveal" style="transition-delay:.25s">
+              <h4><i class="fas fa-chart-line"></i> Build Leadership Skills</h4>
+              <p>Lead workshops, manage projects, and mentor others. Step into a role that grows your confidence as a leader.</p>
+            </div>
+            <div class="vt-item reveal" style="transition-delay:.35s">
+              <h4><i class="fas fa-globe"></i> Connect With Communities</h4>
+              <p>Meet incredible people from diverse backgrounds and forge bonds that extend well beyond the programme.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="volunteer-image reveal-right">
+          <img
+            src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=700&q=80"
+            alt="Volunteers working together"
+            class="vol-img"
+          />
+          <div class="vol-img-card">
+            <strong>500+</strong>
+            <span>Active Volunteers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="stats" aria-label="Our statistics">
+    <div class="section-inner">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num" data-target="5000">0</div>
+          <div class="stat-label">Volunteers</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.1s">
+          <div class="stat-num" data-target="28000">0</div>
+          <div class="stat-label">Beneficiaries</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.2s">
+          <div class="stat-num" data-target="350">0</div>
+          <div class="stat-label">Events Conducted</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.3s">
+          <div class="stat-num" data-target="120">0</div>
+          <div class="stat-label">Communities Reached</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="join" class="section" aria-labelledby="join-heading">
+    <div class="section-inner">
+      <div class="join-grid">
+        <div class="reveal-left">
+          <span class="section-tag">Get Involved</span>
+          <div class="join-info">
+            <h2 id="join-heading">Ready to Be<br />Part of the Change?</h2>
+            <p>Fill in the form and take your first step toward becoming a changemaker. Every great movement starts with one person who cares enough to act.</p>
+          </div>
+          <div class="join-perks">
+            <div class="join-perk">
+              <div class="jp-icon"><i class="fas fa-certificate"></i></div>
+              <div class="jp-text">
+                <h5>Volunteer Certificate</h5>
+                <p>Receive an official certificate recognising your contribution.</p>
+              </div>
+            </div>
+            <div class="join-perk">
+              <div class="jp-icon"><i class="fas fa-users-line"></i></div>
+              <div class="jp-text">
+                <h5>Exclusive Community Access</h5>
+                <p>Join our private network of 5,000+ passionate changemakers.</p>
+              </div>
+            </div>
+            <div class="join-perk">
+              <div class="jp-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+              <div class="jp-text">
+                <h5>Free Skill Workshops</h5>
+                <p>Access leadership, communication, and social-impact workshops.</p>
+              </div>
+            </div>
+            <div class="join-perk">
+              <div class="jp-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="jp-text">
+                <h5>Career Opportunities</h5>
+                <p>Get noticed by our partners and open doors to meaningful careers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="form-card">
+            <h3>Volunteer Registration</h3>
+            <form id="volunteerForm" novalidate>
+              <div class="form-row">
+                <div class="field-group" id="fg-name">
+                  <label for="fullName">Full Name *</label>
+                  <input type="text" id="fullName" placeholder="Your full name" autocomplete="name" />
+                  <span class="error-msg">Please enter your full name.</span>
+                </div>
+                <div class="field-group" id="fg-email">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+                  <span class="error-msg">Enter a valid email address.</span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group" id="fg-phone">
+                  <label for="phone">Phone Number *</label>
+                  <input type="tel" id="phone" placeholder="+91 98765 43210" autocomplete="tel" />
+                  <span class="error-msg">Please enter a valid phone number.</span>
+                </div>
+                <div class="field-group" id="fg-city">
+                  <label for="city">City *</label>
+                  <input type="text" id="city" placeholder="Your city" autocomplete="address-level2" />
+                  <span class="error-msg">Please enter your city.</span>
+                </div>
+              </div>
+              <div class="field-group" id="fg-interest">
+                <label for="interest">Area of Interest *</label>
+                <select id="interest">
+                  <option value="">— Select an area —</option>
+                  <option value="education">Education &amp; Literacy</option>
+                  <option value="skills">Skill Development</option>
+                  <option value="health">Health &amp; Wellness</option>
+                  <option value="legal">Legal Aid &amp; Rights</option>
+                  <option value="tech">Technology &amp; Digital</option>
+                  <option value="events">Event Management</option>
+                  <option value="fundraising">Fundraising</option>
+                  <option value="other">Other</option>
+                </select>
+                <span class="error-msg">Please select an area of interest.</span>
+              </div>
+              <div class="field-group" id="fg-message">
+                <label for="message">Message (optional)</label>
+                <textarea id="message" placeholder="Tell us a bit about yourself and why you'd like to volunteer…"></textarea>
+              </div>
+              <button type="button" class="form-submit" onclick="submitForm()">
+                <i class="fas fa-paper-plane"></i>&nbsp; Submit Registration
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="testimonials" class="section" aria-labelledby="testi-heading">
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center;">
+        <span class="section-tag">Volunteer Stories</span>
+        <h2 class="section-title" id="testi-heading">Voices That Inspire</h2>
+        <p class="section-sub" style="margin:0 auto;">Real stories from the women and volunteers who make She Can Foundation come alive every day.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testi-card reveal" style="transition-delay:.05s">
+          <span class="testi-quote" aria-hidden="true">&ldquo;</span>
+          <div class="testi-stars" aria-label="5 stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-text">Volunteering here completely changed my outlook. I came to give and ended up receiving so much more — perspective, friendship, and purpose. Every Saturday I spent teaching was the best day of my week.</p>
+          <div class="testi-person">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya Sharma" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Priya Sharma</div>
+              <div class="testi-role">Education Volunteer, Delhi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal" style="transition-delay:.15s">
+          <span class="testi-quote" aria-hidden="true">&ldquo;</span>
+          <div class="testi-stars" aria-label="5 stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-text">She Can gave me the platform to use my tech skills for something that truly matters. I watched women who had never touched a computer send their first email — the joy on their faces is something I'll never forget.</p>
+          <div class="testi-person">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&q=80" alt="Ananya Rao" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Ananya Rao</div>
+              <div class="testi-role">Tech Skills Mentor, Bengaluru</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal" style="transition-delay:.25s">
+          <span class="testi-quote" aria-hidden="true">&ldquo;</span>
+          <div class="testi-stars" aria-label="5 stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-text">As a beneficiary who became a volunteer, I'm living proof of what this foundation does. They believed in me when I didn't believe in myself. Now I help others find that same belief. It's the greatest gift I've given.</p>
+          <div class="testi-person">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Meena Devi" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Meena Devi</div>
+              <div class="testi-role">Community Leader, Jaipur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="gallery" class="section" aria-labelledby="gallery-heading">
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center;">
+        <span class="section-tag">Gallery</span>
+        <h2 class="section-title" id="gallery-heading">Moments That Move Us</h2>
+        <p class="section-sub" style="margin:0 auto;">Glimpses of the warmth, courage, and community that define everything we do at She Can Foundation.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" style="transition-delay:.05s">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80" alt="Women in a workshop session" loading="lazy" />
+          <div class="gallery-overlay"><span><i class="fas fa-image"></i>&nbsp; Workshop Day</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:.12s">
+          <img src="https://images.unsplash.com/photo-1556484687-30636164638b?w=500&q=80" alt="Graduation ceremony" loading="lazy" />
+          <div class="gallery-overlay"><span><i class="fas fa-image"></i>&nbsp; Graduation Day</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:.19s">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500&q=80" alt="Skill development class" loading="lazy" />
+          <div class="gallery-overlay"><span><i class="fas fa-image"></i>&nbsp; Skill Class</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:.26s">
+          <img src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?w=500&q=80" alt="Community gathering" loading="lazy" />
+          <div class="gallery-overlay"><span><i class="fas fa-image"></i>&nbsp; Community Meet</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:.33s">
+          <img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=500&q=80" alt="Leadership training" loading="lazy" />
+          <div class="gallery-overlay"><span><i class="fas fa-image"></i>&nbsp; Leadership Training</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:.40s">
+          <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=500&q=80" alt="Celebration event" loading="lazy" />
+          <div class="gallery-overlay"><span><i class="fas fa-image"></i>&nbsp; Celebration Event</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="reveal-left">
+          <span class="section-tag">Contact Us</span>
+          <div class="contact-info">
+            <h2 id="contact-heading">We'd Love to<br />Hear From You</h2>
+            <p>Have questions about programmes, partnerships, or how to get involved? Reach out — our team is here for you.</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+              <div class="ci-text">
+                <h5>Email Us</h5>
+                <p>info@shecanfoundation.org</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-phone"></i></div>
+              <div class="ci-text">
+                <h5>Call Us</h5>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
+              <div class="ci-text">
+                <h5>Find Us</h5>
+                <p>123, Empowerment Lane, New Delhi, India – 110001</p>
+              </div>
+            </div>
+          </div>
+          <div class="social-section">
+            <h5>Follow Our Journey</h5>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="contact-map" aria-label="Map placeholder">
+            <i class="fas fa-map-location-dot"></i>
+            <p>123, Empowerment Lane, New Delhi</p>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:8px;">
+              <i class="fas fa-external-link-alt"></i> View on Google Maps
+            </a>
+          </div>
+
+          <div style="margin-top:28px; background: var(--cream); border:1px solid var(--border); border-radius: var(--radius-md); padding:28px;">
+            <h4 style="font-family:var(--font-display); font-size:1.2rem; font-weight:700; margin-bottom:16px;">Quick Connect</h4>
+            <div class="field-group">
+              <label for="quickEmail">Your Email</label>
+              <input type="email" id="quickEmail" placeholder="you@example.com" />
+            </div>
+            <div class="field-group">
+              <label for="quickMsg">Quick Message</label>
+              <textarea id="quickMsg" placeholder="Write your message…" style="min-height:90px;"></textarea>
+            </div>
+            <button onclick="quickSend()" class="btn btn-primary" style="width:100%; justify-content:center;">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer role="contentinfo">
+    <div class="section-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon" aria-hidden="true"><i class="fas fa-heart"></i></span>
+            She Can Foundation
+          </div>
+          <p>Empowering women through education, skill development, leadership, and community support — building a world where every woman thrives.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#impact">Our Impact</a></li>
+            <li><a href="#volunteer">Volunteer</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="#join">Join as Volunteer</a></li>
+            <li><a href="#join">Donate</a></li>
+            <li><a href="#join">Partner With Us</a></li>
+            <li><a href="#contact">Internships</a></li>
+            <li><a href="#contact">Corporate CSR</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Annual Report</a></li>
+            <li><a href="#">Press Kit</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 She Can Foundation. All rights reserved.</p>
+      <p class="made-with">Made with <span>❤️</span> for She Can Foundation</p>
+    </div>
+  </footer>
+
+  
+  <script>
+    
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1800);
+    });
+
+    
+    (function createParticles() {
+      const container = document.getElementById('heroParticles');
+      const colors    = ['#e8406a','#c97bb8','#5b9bd5','#ffffff'];
+      for (let i = 0; i < 22; i++) {
+        const s   = document.createElement('span');
+        const sz  = Math.random() * 14 + 6;
+        s.style.cssText = `
+          width:${sz}px; height:${sz}px;
+          left:${Math.random() * 100}%;
+          background:${colors[Math.floor(Math.random() * colors.length)]};
+          animation-duration:${Math.random() * 12 + 8}s;
+          animation-delay:${Math.random() * 8}s;
+        `;
+        container.appendChild(s);
+      }
+    })();
+
+    
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    
+    function toggleDark() {
+      const html = document.documentElement;
+      const dark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', dark ? 'light' : 'dark');
+      const icons = document.querySelectorAll('#darkIcon, .dark-toggle-mob i');
+      icons.forEach(i => {
+        i.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+      });
+      localStorage.setItem('scf-theme', dark ? 'light' : 'dark');
+    }
+    // Persist preference
+    const saved = localStorage.getItem('scf-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      const icons = document.querySelectorAll('#darkIcon, .dark-toggle-mob i');
+      icons.forEach(i => i.className = 'fas fa-sun');
+    }
+
+    
+    function toggleMobileNav() {
+      const btn     = document.getElementById('hamburger');
+      const nav     = document.getElementById('mobileNav');
+      const overlay = document.getElementById('overlay');
+      const open    = nav.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      overlay.classList.toggle('show', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function closeMobileNav() {
+      document.getElementById('hamburger').classList.remove('open');
+      document.getElementById('mobileNav').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    
+    function animateCounter(el, target) {
+      const duration = 2200;
+      const start    = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val  = Math.round(ease * target);
+        el.textContent = val >= 1000 ? val.toLocaleString() : val;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const statNums = document.querySelectorAll('.stat-num[data-target]');
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.animated) {
+          e.target.dataset.animated = '1';
+          animateCounter(e.target, parseInt(e.target.dataset.target));
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(el => statObserver.observe(el));
+
+    
+    function validate(id, rule) {
+      const fg    = document.getElementById('fg-' + id);
+      const field = document.getElementById(id);
+      const ok    = rule(field.value.trim());
+      fg.classList.toggle('has-error', !ok);
+      return ok;
+    }
+
+    function submitForm() {
+      const v1 = validate('name',     v => v.length >= 2);
+      const v2 = validate('email',    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      const v3 = validate('phone',    v => /^[\d\s\+\-\(\)]{7,15}$/.test(v));
+      const v4 = validate('city',     v => v.length >= 2);
+      const v5 = validate('interest', v => v !== '');
+      if (v1 && v2 && v3 && v4 && v5) {
+        document.getElementById('volunteerForm').reset();
+        document.getElementById('successPopup').classList.add('show');
+      }
+    }
+
+    function closePopup() {
+      document.getElementById('successPopup').classList.remove('show');
+    }
+    document.getElementById('successPopup').addEventListener('click', function(e) {
+      if (e.target === this) closePopup();
+    });
+
+    function quickSend() {
+      const email = document.getElementById('quickEmail').value.trim();
+      const msg   = document.getElementById('quickMsg').value.trim();
+      if (email && msg) {
+        document.getElementById('quickEmail').value = '';
+        document.getElementById('quickMsg').value   = '';
+        alert('Message sent! We\'ll get back to you shortly.');
+      } else {
+        alert('Please fill in both fields.');
+      }
+    }
+  </script>
+
+</body>
+</html>
